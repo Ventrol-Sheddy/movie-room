@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventrols Secure Voting System</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- SCREEN 1: SIGN IN -->
+    <div id="authScreen" class="screen active-screen">
+        <div class="card auth-card">
+            <h2>Voter Registration / Sign In</h2>
+            <p>Please enter your details to proceed to the system.</p>
+            <form id="signInForm">
+                <input type="text" id="voterName" placeholder="Full Name" required>
+                <input type="text" id="voterId" placeholder="Voter ID Card Number" required>
+                <button type="submit">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- POPUP MODAL: ROLE SELECTION -->
+    <div id="roleModal" class="modal">
+        <div class="modal-content text-center">
+            <h3>Welcome to the Voting Hub</h3>
+            <p>Choose your destination panel:</p>
+            <div class="modal-buttons">
+                <button id="goToVoterBtn" class="btn-primary">Go to Voting Booth</button>
+                <button id="goToAdminBtn" class="btn-danger">Enter Admin Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: VOTER BOOTH -->
+    <div id="voterScreen" class="screen">
+        <header class="app-header">
+            <div>
+                <h2>Voting Booth</h2>
+                <p>Welcome, <span id="welcomeVoterName" class="highlight"></span></p>
+            </div>
+            <button class="logout-btn" onclick="logout()">Log Out</button>
+        </header>
+        <main class="container">
+            <div id="voterMessage" class="message-box"></div>
+            <div id="ballotArea"></div>
+        </main>
+    </div>
+
+    <!-- SCREEN 3: ADMIN DASHBOARD -->
+    <div id="adminScreen" class="screen">
+        <header class="app-header admin-header">
+            <h2>Admin Election Control Panel</h2>
+            <button class="logout-btn" onclick="logout()">Log Out</button>
+        </header>
+        <main class="container admin-grid">
+            <!-- Results Subsection -->
+            <section class="card">
+                <h3>Live Election Results</h3>
+                <div id="adminResultsArea"></div>
+            </section>
+            
+            <!-- Setup Subsection -->
+            <section class="card">
+                <h3>System Setup & Controls</h3>
+                <p class="text-muted">Use this area to completely reset data for a new cycle.</p>
+                <button class="btn-danger" onclick="resetSystemData()">Reset All System Data</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
